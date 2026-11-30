@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -191,6 +192,7 @@
         <!-- INSIGHT CHARTS -->
         <section class="insight-grid">
 
+            <!-- LOCATION CHART -->
             <article class="panel">
                 <div class="panel-head">
                     <div>
@@ -205,20 +207,26 @@
                     <canvas id="locationChart"></canvas>
                 </div>
             </article>
-<article class="panel">
-    <div class="panel-head">
-        <div>
-            <h2>Years of Experience</h2>
-            <p>Employee experience distribution</p>
-        </div>
-        <span class="panel-badge">EXPERIENCE</span>
-    </div>
-    <div class="chart-wrap">
-        <canvas id="yoeChart"></canvas>
-    </div>
+
+
+            <!-- YOE CHART -->
+            <article class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h2>Years of Experience</h2>
+                        <p>Employee experience distribution</p>
+                    </div>
+
+                    <span class="panel-badge">EXPERIENCE</span>
+                </div>
+
+                <div class="chart-wrap">
+                    <canvas id="yoeChart"></canvas>
+                </div>
             </article>
 
 
+            <!-- TECHNICAL SKILLS CHART -->
             <article class="panel">
                 <div class="panel-head">
                     <div>
@@ -230,10 +238,12 @@
                 </div>
 
                 <div class="chart-wrap doughnut-wrap">
-                    <canvas id="billChart"></canvas>
+                    <!-- IMPORTANT: Technical Skills uses skillsChart -->
+                    <canvas id="skillsChart"></canvas>
                 </div>
 
-                <div id="bill-legend" class="legend-row"></div>
+                <!-- IMPORTANT: Technical Skills uses skills-legend -->
+                <div id="skills-legend" class="legend-row"></div>
             </article>
 
         </section>
