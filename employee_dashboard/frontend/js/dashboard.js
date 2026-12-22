@@ -7,16 +7,13 @@ let selectedClient = "";
 let activeKpi = null;
 let activeSkill = "";
 
-const technicalSkills = ['Python', 'DATABRICKS', 'SQL', 'PySpark', 'AWS', 'Azure', 'GCP', 'Cloud'];
+const technicalSkills = ['DATABRICKS', 'SNOWFLAKE', 'FABRIC', 'PYSPARK', 'POWERBI'];
 const technicalSkillTerms = {
-    Python: ['python'],
-    SQL: ['sql'],
     DATABRICKS: ['databricks'],
-    PySpark: ['pyspark'],
-    AWS: ['aws'],
-    Azure: ['azure'],
-    GCP: ['gcp'],
-    Cloud: ['cloud', 'aws', 'azure', 'gcp']
+    SNOWFLAKE: ['snowflake'],
+    FABRIC: ['fabric'],
+    PYSPARK: ['pyspark'],
+    POWERBI: ['powerbi'],
 };
 
 const $ = id => document.getElementById(id);
@@ -658,7 +655,7 @@ async function refresh() {
         const bgvPendingFoot = $('bgv-pending-foot');
         if (bgvPendingFoot) {
             bgvPendingFoot.textContent = s.bgv_status_available
-                ? 'BGV marked Pending'
+                ? 'IN Progress'
                 : 'BGV Status column not supplied';
         }
 
