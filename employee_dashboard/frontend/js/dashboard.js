@@ -32,7 +32,18 @@ let activeBillability = null;
 let activeWorkStatus = null;
 let activeAllocation = null;
 let activeSkill = "";
-let selectedClient = "";
+
+const technicalSkills = ['Python', 'DATABRICKS', 'SQL', 'PySpark', 'AWS', 'Azure', 'GCP', 'Cloud'];
+const technicalSkillTerms = {
+    Python: ['python'],
+    SQL: ['sql'],
+    DATABRICKS: ['databricks'],
+    PySpark: ['pyspark'],
+    AWS: ['aws'],
+    Azure: ['azure'],
+    GCP: ['gcp'],
+    Cloud: ['cloud', 'aws', 'azure', 'gcp']
+};
 
 const $ = id => document.getElementById(id);
 
@@ -1580,11 +1591,44 @@ async function refresh() {
                     : 'Billability not supplied';
         }
 
-        if ($('bgv-pending-foot')) {
-            $('bgv-pending-foot').textContent =
-                summary.bgv_status_available
-                    ? 'Click to view BGV pending employees'
-                    : 'Add BGV Status column to Excel';
+        const bgvPendingFoot = $('bgv-pending-foot');
+        if (bgvPendingFoot) {
+            bgvPendingFoot.textContent = s.bgv_status_available
+                ? 'BGV marked Pending'
+                : 'BGV Status column not supplied';
+        }
+
+        // EMPLOYEES BY LOCATION
+        drawChart(
+            'locationChart',
+            'bar',
+            data.by_location.map(x => x.label),
+            data.by_location.map(x => x.count)
+        );
+
+        // CERTIFICATION CHART
+        const cert = data.by_certification.filter(
+            x => x.label !== 'Not provided'
+        );
+
+        drawChart(
+            'certChart',
+            'doughnut',
+            cert.map(x => x.label),
+            cert.map(x => x.count)
+        );
+
+        const certLegend = $('cert-legend');
+
+        if (certLegend) {
+            certLegend.innerHTML = cert.length
+                ? cert.slice(0, 4).map((x, i) => `
+                    <span>
+                        <i class="legend-dot" style="background:${palette[i]}"></i>
+                        ${esc(x.label)} (${x.count})
+                    </span>
+                `).join('')
+                : '<span>Certification status not provided in source</span>';
         }
 
         /* Column filters */
