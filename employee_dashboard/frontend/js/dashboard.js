@@ -32,17 +32,19 @@ let activeBillability = null;
 let activeWorkStatus = null;
 let activeAllocation = null;
 let activeSkill = "";
+let selectedClient = "";
 
-const technicalSkills = ['Python', 'DATABRICKS', 'SQL', 'PySpark', 'AWS', 'Azure', 'GCP', 'Cloud'];
+const technicalSkills = ['DATABRICKS', 'PYTHON', 'SQL', 'QA', 'SNOWFLAKE', 'FABRIC', 'PYSPARK', 'POWERBI'];
+
 const technicalSkillTerms = {
-    Python: ['python'],
-    SQL: ['sql'],
     DATABRICKS: ['databricks'],
-    PySpark: ['pyspark'],
-    AWS: ['aws'],
-    Azure: ['azure'],
-    GCP: ['gcp'],
-    Cloud: ['cloud', 'aws', 'azure', 'gcp']
+    PYTHON: ['python'],
+    SQL: ['sql'],
+    QA: ['qa'],
+    SNOWFLAKE: ['snowflake'],
+    FABRIC: ['fabric'],
+    PYSPARK: ['pyspark'],
+    POWERBI: ['powerbi']
 };
 
 const $ = id => document.getElementById(id);
@@ -73,27 +75,6 @@ const YOE_COLORS = [
     '#d96f83'
 ];
 
-const technicalSkills = [
-    'Python',
-    'DATABRICKS',
-    'SQL',
-    'PySpark',
-    'AWS',
-    'Azure',
-    'GCP',
-    'Cloud'
-];
-
-const technicalSkillTerms = {
-    Python: ['python'],
-    SQL: ['sql'],
-    DATABRICKS: ['databricks'],
-    PySpark: ['pyspark'],
-    AWS: ['aws'],
-    Azure: ['azure'],
-    GCP: ['gcp'],
-    Cloud: ['cloud', 'aws', 'azure', 'gcp']
-};
 
 /* =========================================================
    GENERAL UTILITIES
@@ -1593,21 +1574,13 @@ async function refresh() {
 
         const bgvPendingFoot = $('bgv-pending-foot');
         if (bgvPendingFoot) {
-            bgvPendingFoot.textContent = s.bgv_status_available
+            bgvPendingFoot.textContent = summary.bgv_status_available
                 ? 'BGV marked Pending'
                 : 'BGV Status column not supplied';
         }
 
-        // EMPLOYEES BY LOCATION
-        drawChart(
-            'locationChart',
-            'bar',
-            data.by_location.map(x => x.label),
-            data.by_location.map(x => x.count)
-        );
-
         // CERTIFICATION CHART
-        const cert = data.by_certification.filter(
+        const cert = (data.by_certification || []).filter(
             x => x.label !== 'Not provided'
         );
 
