@@ -7,9 +7,12 @@ let selectedClient = "";
 let activeKpi = null;
 let activeSkill = "";
 
-const technicalSkills = ['DATABRICKS', 'SNOWFLAKE', 'FABRIC', 'PYSPARK', 'POWERBI'];
+const technicalSkills = ['DATABRICKS','PYTHON','SQL','QA', 'SNOWFLAKE', 'FABRIC', 'PYSPARK', 'POWERBI'];
 const technicalSkillTerms = {
     DATABRICKS: ['databricks'],
+    PYTHON: ['python'],
+    SQL: ['sql'],
+    QA: ['qa'],
     SNOWFLAKE: ['snowflake'],
     FABRIC: ['fabric'],
     PYSPARK: ['pyspark'],
@@ -286,7 +289,6 @@ const tableColumns = [
     ['serial_number', '#'],
     ['employee_id', 'Employee ID'],
     ['name', 'Employee Name'],
-    ['technical_skills', 'Technical Skills'],
     ['yoe', 'YOE'],
     ['email', 'Email'],
     ['doj_dep', 'DOJ DEP'],
